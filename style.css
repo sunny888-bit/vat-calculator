@@ -1,0 +1,194 @@
+:root {
+    --wine: #5c1020;
+    --wine-mid: #7a1f3d;
+    --wine-deep: #3a0c18;
+    --gold: #c9a24d;
+    --gold-soft: #ecdcae;
+    --ivory: #fbf7f1;
+    --ink: #3a1620;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at 20% 0%, #6e1a30 0%, #3a0c18 45%, #1f060c 100%) fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: var(--ivory);
+    padding: 44px 36px;
+    border-radius: 6px;
+    border: 1px solid var(--gold);
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 7px var(--ivory),
+        inset 0 0 0 8px rgba(201, 162, 77, 0.5);
+    width: 100%;
+    max-width: 460px;
+}
+
+h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: normal;
+    font-size: 27px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--wine);
+    margin-bottom: 30px;
+}
+
+h1::after {
+    content: '';
+    display: block;
+    width: 70px;
+    height: 1px;
+    background: var(--gold);
+    margin: 16px auto 0;
+}
+
+.input-group {
+    margin-bottom: 24px;
+}
+
+.input-group > label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--wine-mid);
+    margin-bottom: 10px;
+}
+
+.input-group input[type="text"] {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 17px;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid rgba(92, 16, 32, 0.25);
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input[type="text"]:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201, 162, 77, 0.25);
+}
+
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.radio-group input[type="radio"] {
+    accent-color: var(--wine-mid);
+    width: 16px;
+    height: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    background: linear-gradient(135deg, var(--wine-mid), var(--wine-deep));
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.25s;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #d8b45e, var(--gold));
+    color: var(--wine-deep);
+}
+
+#result {
+    background: linear-gradient(135deg, var(--wine), var(--wine-deep));
+    border-radius: 4px;
+    border-left: 3px solid var(--gold);
+    padding: 20px 22px;
+    margin-top: 26px;
+}
+
+#result p:first-child {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: var(--gold-soft);
+}
+
+#result p:last-child {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 24px;
+    color: var(--ivory);
+    margin-top: 6px;
+}
+
+#history {
+    margin-top: 30px;
+}
+
+#history h3 {
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: normal;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--wine);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(201, 162, 77, 0.6);
+}
+
+#historyList {
+    list-style: none;
+}
+
+#historyList li {
+    background: rgba(92, 16, 32, 0.05);
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 3px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    border-left: 3px solid var(--gold);
+    word-break: break-word;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 34px 22px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}

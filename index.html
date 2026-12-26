@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор НДС</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🧾 Калькулятор НДС</h1>
+
+        <div class="input-group">
+            <label for="sumInput">Сумма (₽)</label>
+            <input type="text" inputmode="decimal" id="sumInput" placeholder="Например: 1000">
+        </div>
+
+        <div class="input-group">
+            <label>Что посчитать:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="mode" value="add" checked> Начислить НДС сверху</label>
+                <label><input type="radio" name="mode" value="extract"> Выделить НДС из суммы</label>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Ставка НДС:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="rate" value="22" checked> 22%</label>
+                <label><input type="radio" name="rate" value="10"> 10%</label>
+                <label><input type="radio" name="rate" value="0"> 0%</label>
+            </div>
+        </div>
+
+        <button id="calcBtn">Рассчитать</button>
+
+        <div id="result">
+            <p id="vatAmount">НДС: 0 ₽</p>
+            <p id="totalAmount">Итого: 0 ₽</p>
+        </div>
+
+        <div id="history">
+            <h3>📜 История расчётов</h3>
+            <ul id="historyList"></ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
