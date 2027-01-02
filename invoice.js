@@ -8,6 +8,62 @@ document.addEventListener('DOMContentLoaded', function () {
     const pad = function (n) { return String(n).padStart(2, '0'); };
     $('date').value = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
 
+
+    // --- words:start (сумма прописью)
+    const ONES_M = ['', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'];
+    const ONES_F = ['', 'одна', 'две', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'];
+    const TEENS = ['десять', 'одиннадцать', 'двенадцать', 'тринадцать', 'четырнадцать', 'пятнадцать',
+        'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать'];
+    const TENS = ['', '', 'двадцать', 'тридцать', 'сорок', 'пятьдесят', 'шестьдесят', 'семьдесят', 'восемьдесят', 'девяносто'];
+    const HUNDREDS = ['', 'сто', 'двести', 'триста', 'четыреста', 'пятьсот', 'шестьсот', 'семьсот', 'восемьсот', 'девятьсот'];
+
+    function plural(n, forms) {
+        const a = n % 100, b = n % 10;
+        if (a > 10 && a < 20) return forms[2];
+        if (b > 1 && b < 5) return forms[1];
+        if (b === 1) return forms[0];
+        return forms[2];
+    }
+
+    function triplet(n, female) {
+        const h = Math.floor(n / 100), t = Math.floor((n % 100) / 10), o = n % 10;
+        const w = [];
+        if (h) w.push(HUNDREDS[h]);
+        if (t === 1) {
+            w.push(TEENS[o]);
+        } else {
+            if (t) w.push(TENS[t]);
+            if (o) w.push((female ? ONES_F : ONES_M)[o]);
+        }
+        return w.join(' ');
+    }
+
+    function amountWords(total) {
+        let rub = Math.floor(total);
+        let kop = Math.round((total - rub) * 100);
+        if (kop === 100) { rub += 1; kop = 0; }
+
+        const groups = [
+            { div: 1000000000, forms: ['миллиард', 'миллиарда', 'миллиардов'], female: false },
+            { div: 1000000, forms: ['миллион', 'миллиона', 'миллионов'], female: false },
+            { div: 1000, forms: ['тысяча', 'тысячи', 'тысяч'], female: true }
+        ];
+        const parts = [];
+        let rest = rub;
+        groups.forEach(function (g) {
+            const chunk = Math.floor(rest / g.div) % 1000;
+            if (chunk) parts.push(triplet(chunk, g.female) + ' ' + plural(chunk, g.forms));
+        });
+        const last = rest % 1000;
+        if (last) parts.push(triplet(last, false));
+        if (parts.length === 0) parts.push('ноль');
+
+        let text = parts.join(' ') + ' ' + plural(rub, ['рубль', 'рубля', 'рублей']) +
+            ' ' + pad(kop) + ' ' + plural(kop, ['копейка', 'копейки', 'копеек']);
+        return text.charAt(0).toUpperCase() + text.slice(1);
+    }
+    // --- words:end
+
     function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
 
     function num(v) {
@@ -73,6 +129,7 @@ document.addEventListener('DOMContentLoaded', function () {
         $('tNet').textContent = fmt(net);
         $('tVat').textContent = fmt(vat);
         $('tGross').textContent = fmt(gross);
+        $('tWords').textContent = gross > 0 ? amountWords(gross) : '';
         return { items: items, net: net, vat: vat, gross: gross };
     }
 
@@ -102,6 +159,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 money(it.net), money(it.vat), money(it.gross)].map(cell).join(';'));
         });
         lines.push(['', 'ИТОГО', '', '', '', money(d.net), money(d.vat), money(d.gross)].map(cell).join(';'));
+        lines.push([cell('Сумма прописью'), cell(amountWords(d.gross))].join(';'));
         return '\uFEFF' + lines.join('\r\n'); // BOM, чтобы Excel правильно показал кириллицу
     }
 
@@ -144,6 +202,16 @@ document.addEventListener('DOMContentLoaded', function () {
     rowsBox.addEventListener('input', calc);
     rowsBox.addEventListener('change', calc);
     priceMode.addEventListener('change', calc);
+
+
+    // ---------- Запоминаем продавца на этом устройстве ----------
+    try {
+        const saved = localStorage.getItem('invoiceSeller');
+        if (saved) $('seller').value = saved;
+    } catch (e) {}
+    $('seller').addEventListener('input', function () {
+        try { localStorage.setItem('invoiceSeller', $('seller').value); } catch (e) {}
+    });
 
     addRow();
     calc();

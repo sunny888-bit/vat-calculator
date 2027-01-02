@@ -21,6 +21,7 @@ button.ghost { width:100%; background:none; color:var(--wine-mid); border:1px da
 .totals p { margin:4px 0; font-size:15px; }
 .totals b { color:var(--ivory); }
 .totals .big { font-family:Georgia,serif; font-size:21px; margin-top:8px; }
+.totals .words { font-size:13px; font-style:italic; color:var(--gold-soft); margin-top:6px; }
 .actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
 @media print {
     body { background:#fff; padding:0; }
@@ -30,4 +31,5 @@ button.ghost { width:100%; background:none; color:var(--wine-mid); border:1px da
     .row { background:none; }
     .totals { background:none; color:#000; border-left:2px solid #000; }
     .totals b { color:#000; }
+    .totals .words { color:#000; }
 }
