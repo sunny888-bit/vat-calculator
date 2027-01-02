@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Счёт с НДС</title>
+    <meta name="theme-color" content="#5c1020">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="invoice.css">
+</head>
+<body>
+    <div class="page">
+        <a class="back" href="index.html">← Калькулятор НДС</a>
+        <h1>Счёт с НДС</h1>
+
+        <div class="grid2">
+            <label>Номер счёта<input id="number" value="1"></label>
+            <label>Дата<input id="date" type="date"></label>
+        </div>
+        <label>Продавец<input id="seller" placeholder="Название, ИНН"></label>
+        <label>Покупатель<input id="buyer" placeholder="Название, ИНН"></label>
+        <label>Цены указаны
+            <select id="priceMode">
+                <option value="net">без НДС (НДС начисляется сверху)</option>
+                <option value="gross">с НДС (НДС выделяется)</option>
+            </select>
+        </label>
+
+        <h2>Позиции</h2>
+        <div id="rows"></div>
+        <button type="button" id="addRow" class="ghost">+ Добавить позицию</button>
+
+        <div class="totals">
+            <p>Сумма без НДС: <b id="tNet">0,00 ₽</b></p>
+            <p>НДС: <b id="tVat">0,00 ₽</b></p>
+            <p class="big">Итого к оплате: <b id="tGross">0,00 ₽</b></p>
+        </div>
+
+        <div class="actions">
+            <button type="button" id="btnCsv">Скачать Excel (CSV)</button>
+            <button type="button" id="btnPdf">Сохранить PDF</button>
+        </div>
+    </div>
+    <script src="invoice.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('sw.js').catch(function () {});
+            });
+        }
+    </script>
+</body>
+</html>

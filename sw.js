@@ -1,13 +1,15 @@
-// Service worker: кэширует файлы, чтобы калькулятор работал без интернета.
-// Если вы меняете код сайта, увеличьте номер версии (v1 -> v2),
-// тогда у пользователей подтянется новая версия.
-const CACHE_NAME = 'vat-calculator-v1';
+// Service worker: кэширует файлы, чтобы приложение работало без интернета.
+// Если вы меняете код сайта, увеличьте номер версии (v2 -> v3).
+const CACHE_NAME = 'vat-calculator-v2';
 
 const FILES = [
     './',
     'index.html',
     'style.css',
     'script.js',
+    'invoice.html',
+    'invoice.css',
+    'invoice.js',
     'manifest.json',
     'icon-192.png',
     'icon-512.png'
